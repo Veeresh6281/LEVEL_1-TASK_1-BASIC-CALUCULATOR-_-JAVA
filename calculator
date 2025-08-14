@@ -1,0 +1,77 @@
+import java.util.Scanner;
+
+public class BasicCalculator {
+
+    // Method for addition
+    public double add(double a, double b) {
+        return a + b;
+    }
+
+    // Method for subtraction
+    public double subtract(double a, double b) {
+        return a - b;
+    }
+
+    // Method for multiplication
+    public double multiply(double a, double b) {
+        return a * b;
+    }
+
+    // Method for division with error handling
+    public double divide(double a, double b) {
+        if (b == 0) {
+            System.out.println("Error: Division by zero is not allowed.");
+            return Double.NaN;
+        }
+        return a / b;
+    }
+
+    public static void main(String[] args) {
+        BasicCalculator calc = new BasicCalculator();
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("=== Continuous Basic Calculator ===");
+
+        while (true) {
+            System.out.println("\nEnter first number:");
+            double num1 = scanner.nextDouble();
+
+            System.out.println("Enter second number:");
+            double num2 = scanner.nextDouble();
+
+            System.out.println("Choose operation (+, -, *, /) or 'q' to quit:");
+            char operator = scanner.next().charAt(0);
+
+            if (operator == 'q' || operator == 'Q') {
+                System.out.println("Calculator closed. Goodbye!");
+                break;
+            }
+
+            double result;
+            switch (operator) {
+                case '+':
+                    result = calc.add(num1, num2);
+                    System.out.println("Result: " + result);
+                    break;
+                case '-':
+                    result = calc.subtract(num1, num2);
+                    System.out.println("Result: " + result);
+                    break;
+                case '*':
+                    result = calc.multiply(num1, num2);
+                    System.out.println("Result: " + result);
+                    break;
+                case '/':
+                    result = calc.divide(num1, num2);
+                    if (!Double.isNaN(result)) {
+                        System.out.println("Result: " + result);
+                    }
+                    break;
+                default:
+                    System.out.println("Invalid operator. Please use +, -, *, / or 'q' to quit.");
+            }
+        }
+
+        scanner.close();
+    }
+}
